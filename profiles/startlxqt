@@ -8,7 +8,7 @@ abi <abi/4.0>,
 include <tunables/global>
 
 @{exec_path} = @{bin}/startlxqt
-@{att} = /att/startlxqt/
+@{att} = ""
 profile startlxqt /{,usr/}bin/startlxqt {
   include <abstractions/base-strict>
   include <abstractions/consoles>
@@ -28,7 +28,7 @@ profile startlxqt /{,usr/}bin/startlxqt {
 
   @{bin}/systemctl  rCx -> systemctl,
   @{bin}/dbus-update-activation-environment  rCx -> dbus,
-  @{bin}/dbus-launch        rCx -> dbus,  
+  @{bin}/dbus-launch        rCx -> dbus,  # NEW
   @{bin}/dbus-daemon rPx,
 
   /usr/share/color-schemes/{,**} r,
@@ -38,7 +38,7 @@ profile startlxqt /{,usr/}bin/startlxqt {
 
   @{HOME}/ r,
 
-        @{user_cache_dirs}/ksycoca6_* rwlk -> @{user_cache_dirs}/#@{int},
+  @{user_cache_dirs}/ksycoca6_* rwlk -> @{user_cache_dirs}/#@{int},
 
   owner @{user_config_dirs}/#@{int} rw,
   owner @{user_config_dirs}/lxqt/ rw,
@@ -58,8 +58,8 @@ profile startlxqt /{,usr/}bin/startlxqt {
 
   include if exists <local/startlxqt>
 
-  profile systemctl flags=(attach_disconnected, attach_disconnected.path=@{att}) {
-    include <abstractions/attached/base>
+  profile systemctl {
+    include <abstractions/base-strict>
     include <abstractions/app/systemctl>
 
     owner @{user_share_dirs}/sddm/xorg-session.log w,
@@ -73,10 +73,10 @@ profile startlxqt /{,usr/}bin/startlxqt {
     @{bin}/dbus-update-activation-environment mr,
     @{bin}/dbus-launch r,
     @{bin}/dbus-daemon Px,
+ 
+    owner @{user_share_dirs}/sddm/xorg-session.log rw,
 
     owner @{HOME}/.xsession-errors w,
-
-    owner @{user_share_dirs}/sddm/xorg-session.log rw,
 
     include if exists <local/startlxqt_dbus>
   }
