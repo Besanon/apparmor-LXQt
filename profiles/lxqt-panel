@@ -14,6 +14,7 @@ profile lxqt-panel /{,usr/}bin/lxqt-panel flags=(attach_disconnected, attach_dis
   include <abstractions/bus-session>
   include <abstractions/app-launcher-user>
   include <abstractions/audio-client>
+  include <abstractions/devices-usb>
   include <abstractions/dconf-write>
   include <abstractions/lxqt>
   include <abstractions/fontconfig-cache-read>
