@@ -8,7 +8,7 @@ abi <abi/4.0>,
 include <tunables/global>
 
 @{exec_path} = @{bin}/startlxqtwayland
-@{att} = /att/startlxqtwayland/
+@{att} = ""
 profile startlxqtwayland /{,usr/}bin/startlxqtwayland {
   include <abstractions/base-strict>
   include <abstractions/consoles>
@@ -37,7 +37,7 @@ profile startlxqtwayland /{,usr/}bin/startlxqtwayland {
   @{bin}/tr		    rix, 
   @{bin}/sed		    rix, 
   @{bin}/dbus-update-activation-environment  rCx -> dbus,
-  @{bin}/dbus-launch        rCx -> dbus,  
+  @{bin}/dbus-launch        rCx -> dbus,  # NEW
   @{bin}/dbus-daemon rPx,
 
   /usr/share/color-schemes/{,**} r,
@@ -62,7 +62,7 @@ profile startlxqtwayland /{,usr/}bin/startlxqtwayland {
   owner @{user_config_dirs}/menus/{,**} r,
   owner @{user_config_dirs}/lxqt/wayland/ rw,
   owner @{user_config_dirs}/lxqt/wayland/lxqt-wayfire.ini rw,
-  owner @{user_config_dirs}/kxkbrc rw,        
+  owner @{user_config_dirs}/kxkbrc rw,         # NEW
 
   owner @{user_share_dirs}/kservices5/{,**} r,
   owner @{user_share_dirs}/sddm/wayland-session.log rw,
@@ -78,8 +78,8 @@ profile startlxqtwayland /{,usr/}bin/startlxqtwayland {
   /dev/tty rw,
   /dev/tty@{u8} rw,
 
-  profile systemctl flags=(attach_disconnected, attach_disconnected.path=@{att}) {
-    include <abstractions/attached/base>
+  profile systemctl {
+    include <abstractions/base-strict>
     include <abstractions/app/systemctl>
 
     owner @{user_share_dirs}/sddm/wayland-session.log w,
@@ -96,6 +96,7 @@ profile startlxqtwayland /{,usr/}bin/startlxqtwayland {
 
     signal (send) set=(kill, term)  peer=dbus-daemon,
 
+    /etc/machine-id r,
     /var/lib/dbus/machine-id r,
 
     owner @{HOME}/.xsession-errors w,
