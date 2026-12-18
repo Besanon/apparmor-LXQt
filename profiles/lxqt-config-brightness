@@ -11,6 +11,7 @@ include <tunables/global>
 @{att} = ""
 profile lxqt-config-brightness /{,usr/}bin/lxqt-config-brightness {
   include <abstractions/base-strict>
+  include <abstractions/backlight>
   include <abstractions/lxqt>
 
   signal (send)  set=term peer=lxqt-config-brightness//pkexec,
@@ -78,4 +79,5 @@ profile lxqt-config-brightness /{,usr/}bin/lxqt-config-brightness {
   include if exists <local/lxqt-config-brightness>
 }
 
+# vim:syntax=apparmor
 # vim:syntax=apparmor
